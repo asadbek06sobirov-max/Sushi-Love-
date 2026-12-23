@@ -1,4 +1,4 @@
-```
+
 :root{--bg:#0D0D0F;--card:#16161A;--line:rgba(255,255,255,.08);--red:#FF4D4D;--amber:#F59E0B;--text:#F5F5F7;--muted:#9A9AA3}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -66,4 +66,4 @@ form input,form textarea{margin-bottom:8px;resize:none}
 .modal__box p{color:var(--muted);margin:8px 0 20px}
 .modal__icon{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--red);font-size:32px;line-height:64px}
 
-```
+
