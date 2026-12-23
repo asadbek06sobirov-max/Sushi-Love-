@@ -1,4 +1,4 @@
-```
+
 'use strict';
 const FREE_FROM = 1800, FEE = 99, R2 = 'https://i.ibb.co/';
 
@@ -245,4 +245,4 @@ renderCategories();
 renderGrid();
 refresh();
 
-```
+
