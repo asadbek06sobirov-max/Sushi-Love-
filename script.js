@@ -164,7 +164,7 @@ function toggleFav(id) {
 
 function renderCart() {
   const s = sum();
-    $('extras').innerHTML = EXTRAS.map(e => {
+    $('extras').innerHTML = EXTRAS.filter(e => !e.isUpsell).map(
     const q = cart[e.id] || 0;
     const isSplit = e.id === 'extra-set';
     const cls = ['extra', q ? 'on' : '', isSplit ? 'extra--split' : ''].filter(Boolean).join(' ');
@@ -181,6 +181,17 @@ function renderCart() {
   $('summary').innerHTML = `<span>Итого${fee() ? ' с доставкой ' + money(FEE) : ''}</span><span>${money(s + fee())}</span>`;
   $('submitBtn').disabled = !s;
 }
+  const upBox = $('upsellBox');
+  if (upBox) {
+    const need = FREE_FROM - s;
+    const hasUpsell = !!cart['upsell-roll'];
+    if (s > 0 && need > 0 && need <= 450 && !hasUpsell) {
+      upBox.innerHTML = `<div class="upsell"><div class="upsell__info"><span class="upsell__tag">Выгодно</span><b class="upsell__title">Ролл «Калифорния гриль»</b><span class="upsell__sub">Добавьте за 249 ₽ — доставка станет ближе!</span></div><button type="button" class="upsell__btn" data-act="1" data-id="upsell-roll">+ 249 ₽</button></div>`;
+    } else {
+      upBox.innerHTML = '';
+    }
+  }
+
 
 function setNavBadge(navName, val) {
   const btn = document.querySelector(`.bottom-nav button[data-nav="${navName}"]`);
