@@ -109,6 +109,7 @@ function toggleFav(id) {
   haptic();
   renderGrid();
   if (opened === 'favSheet') renderFav();
+  updateButtons();
 }
 
 function renderCart() {
@@ -125,16 +126,38 @@ function renderCart() {
   $('submitBtn').disabled = !s;
 }
 
+function setNavBadge(navName, val) {
+  const btn = document.querySelector(`.bottom-nav button[data-nav="${navName}"]`);
+  if (!btn) return;
+  let b = btn.querySelector('.nav-badge');
+  if (!val) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('span'); b.className = 'nav-badge'; btn.appendChild(b); }
+  if (b.textContent !== String(val)) {
+    b.textContent = val;
+    b.style.animation = 'none';
+    b.offsetHeight;
+    b.style.animation = '';
+  }
+}
+
 function updateButtons() {
-  const n = count();
+  const n = count(), s = sum();
   $('cartCount').textContent = n;
   $('cartCountTop2').textContent = n;
-  $('cartTotal').textContent = money(sum());
+  $('cartTotal').textContent = money(s);
   $('cartBar').hidden = inTg || !n || !!opened;
+  setNavBadge('cart', n);
+  setNavBadge('fav', favs.length);
+  if ($('topPerkFill')) {
+    const pct = Math.min(100, (s / FREE_FROM) * 100);
+    $('topPerkFill').style.width = pct + '%';
+    $('topPerkText').textContent = s >= FREE_FROM ? 'Бесплатная доставка активна 🎉' : 'До бесплатной доставки';
+    $('topPerkLeft').textContent = s >= FREE_FROM ? '0 ₽' : 'ещё ' + money(FREE_FROM - s);
+  }
   if (!inTg) return;
   const inCart = opened === 'cartSheet';
   tg.MainButton.setParams({
-    text: inCart ? `Заказать · ${money(sum() + fee())}` : `Корзина · ${n} · ${money(sum())}`,
+    text: inCart ? `Заказать · ${money(s + fee())}` : `Корзина · ${n} · ${money(s)}`,
     color: '#56B94D',
     text_color: '#FFFFFF'
   });
