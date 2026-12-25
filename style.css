@@ -106,10 +106,6 @@ body.menu-opened .bottom-nav{transform:translateX(calc(-50% + 82vw));transition:
 .bottom-nav .ico{font-size:22px;line-height:1}
 .fav-remove{width:32px;height:32px;border-radius:50%;background:#F0F0F0;color:#333;font-size:16px}
 .fav{cursor:pointer;font-size:22px}
-<div class="shop-phone"><a href="tel:+79804757788">📞 +7 (980) 475-77-88</a></div>
-.fav-remove{width:32px;height:32px;border-radius:50%;background:#F0F0F0;color:#333;font-size:16px}
-.fav{cursor:pointer;font-size:22px}
-.bottom-nav button[data-nav="fav"]{position:relative;z-index:2}
 .categories{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .top-perk{margin:10px 16px 0;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#F3FAF2 0%,#E8F5E6 100%);border:1px solid rgba(86,185,77,.22)}
 .top-perk__row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:#1F1F1F}
@@ -118,5 +114,6 @@ body.menu-opened .bottom-nav{transform:translateX(calc(-50% + 82vw));transition:
 .top-perk__bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--orange));transition:width .4s cubic-bezier(.22,1,.36,1)}
 .product{border:1px solid rgba(0,0,0,.04);box-shadow:0 6px 20px rgba(0,0,0,.05)!important;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s!important}
 .bottom-nav button{position:relative}
-.nav-badge{position:absolute;top:2px;right:calc(50% - 20px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--orange);color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center;box-shadow:0 2px 6px rgba(244,123,32,.45);animation:popBadge .3s cubic-bezier(.34,1.56,.64,1)}
-@keyframes popBadge{0%{transform:scale(.4)}100%{transform:scale(1)}}
+.nav-badge{position:absolute;top:2px;right:calc(50% - 21px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:linear-gradient(135deg,rgba(16,32,20,.92),rgba(28,58,34,.88));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(185,255,175,.65);color:#E8FFE4;font-size:10px;font-weight:800;line-height:16px;text-align:center;box-shadow:0 0 12px rgba(140,255,130,.55),inset 0 1px 1px rgba(255,255,255,.4);animation:popBadge .35s cubic-bezier(.34,1.56,.64,1),magicGlow 3s ease-in-out infinite}
+@keyframes popBadge{0%{transform:scale(.3);filter:brightness(1.8)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes magicGlow{0%,100%{box-shadow:0 0 8px rgba(140,255,130,.4),inset 0 1px 1px rgba(255,255,255,.35)}50%{box-shadow:0 0 16px rgba(185,255,175,.85),inset 0 1px 2px rgba(255,255,255,.6)}}
