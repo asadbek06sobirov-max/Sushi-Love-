@@ -45,7 +45,8 @@ h3{font-size:14px;margin:22px 0 10px}
 .stepper button{width:36px;height:36px;font-size:22px;color:#fff}
 .empty{text-align:center;color:var(--muted);padding:40px}
 .cartbar,.btn{width:100%;border-radius:16px;background:var(--green);color:#fff;font-weight:700;padding:16px}
-.cartbar{position:sticky;top:calc(54px + env(safe-area-inset-top));z-index:7;margin:10px auto 0;width:60%;min-width:210px;max-width:300px;padding:11px 16px;border-radius:99px;display:flex;align-items:center;justify-content:space-between;font-size:14px;box-shadow:0 8px 20px rgba(86,185,77,.38)}
+.cartbar{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom));width:60%;min-width:210px;max-width:300px;padding:11px 16px;border-radius:99px;display:flex;align-items:center;justify-content:space-between;font-size:14px;box-shadow:0 8px 22px rgba(86,185,77,.42)}
+
 
 .btn:disabled{opacity:.5}
 .overlay{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45)}
