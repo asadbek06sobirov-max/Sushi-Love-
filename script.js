@@ -256,13 +256,10 @@ document.addEventListener('click', e => {
     const to = nav.dataset.nav;
     if (to === 'cart') return openSheet('cartSheet');
     if (to === 'fav') { renderFav(); return openSheet('favSheet'); }
-    if (to === 'catalog') { openSideMenu(false); return window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (to === 'profile') return openProfile();
+    if (to === 'catalog') { closeSheets(); return window.scrollTo({ top: 0, behavior: 'smooth' }); }
     return;
   }
-  if (e.target.closest('[data-close]') || e.target.id === 'overlay') { haptic(); return closeSheets(); }
-  const card = e.target.closest('[data-open]');
-  if (card && !e.target.closest('[data-control]')) { detailId = card.dataset.open; renderDetail(); openSheet('productSheet'); }
-});
 
 $('menuBtn').addEventListener('click', () => { haptic(); openSideMenu(true); });
 $('sideClose').addEventListener('click', () => openSideMenu(false));
@@ -295,21 +292,28 @@ if (tg) {
 function openProfile() {
   const s = load('sl_user', {});
   const f = $('profileForm').elements;
-  f.name.value = s.name || '';
+  f.name.value = s.name || [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
   f.phone.value = s.phone || '';
   f.address.value = s.address || '';
   $('profileMsg').textContent = '';
   openSheet('profileSheet');
 }
+$('profileForm').elements.phone.addEventListener('input', e => {
+  e.target.value = formatPhone(e.target.value);
+});
 $('profileForm').addEventListener('submit', e => {
   e.preventDefault();
   const f = $('profileForm').elements;
-  save('sl_user', { name: f.name.value.trim(), phone: f.phone.value, address: f.address.value.trim() });
+  const userData = { name: f.name.value.trim(), phone: f.phone.value, address: f.address.value.trim() };
+  save('sl_user', userData);
+  fields.name.value = userData.name;
+  fields.phone.value = userData.phone;
+  fields.address.value = userData.address;
+  haptic();
+  $('profileMsg').style.color = 'var(--green-dark)';
   $('profileMsg').textContent = 'Сохранено';
 });
-document.addEventListener('click', e => {
-  if (e.target.closest('[data-nav="profile"]')) openProfile();
-}, true);
+
 
 renderCategories();
 renderSideMenu();
