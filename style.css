@@ -529,5 +529,105 @@ transition:transform .16s cubic-bezier(.34,1.56,.64,1);
 0%,65%{left:-100%}
 100%{left:150%}
 }
+/* Умный допродажник (Upsell) */
+.upsell{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:14px 0 8px;
+  padding:12px 13px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#FFF9F2 0%,#FFEFDF 100%);
+  border:1px solid rgba(244,123,32,.38);
+  box-shadow:0 6px 18px -4px rgba(244,123,32,.16),inset 0 1px 0 rgba(255,255,255,.8);
+  animation:slideUpSpring .42s cubic-bezier(.34,1.56,.64,1) both;
+}
+.upsell::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
+  transform:skewX(-20deg);
+  animation:upsellShimmer 3.8s ease-in-out infinite;
+  pointer-events:none;
+}
+.upsell__info{flex:1;min-width:0;position:relative;z-index:1}
+.upsell__tag{
+  display:inline-flex;
+  align-items:center;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:#fff;
+  background:linear-gradient(180deg,#FF8F38 0%,var(--orange) 100%);
+  padding:2.5px 7px;
+  border-radius:6px;
+  margin-bottom:4px;
+  box-shadow:0 2px 5px rgba(244,123,32,.28);
+}
+.upsell__title{display:block;font-size:13.5px;font-weight:700;color:var(--text);line-height:1.2}
+.upsell__sub{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.upsell__btn{
+  position:relative;
+  z-index:1;
+  flex:none;
+  height:38px;
+  padding:0 14px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#FF8F38 0%,var(--orange) 100%);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  white-space:nowrap;
+  border:1px solid rgba(0,0,0,.06);
+  box-shadow:0 4px 12px rgba(244,123,32,.34),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1);
+}
+.upsell__btn:active{transform:scale(.91)}
+
+#deliveryTime{
+  animation:fadeDrop .28s cubic-bezier(.22,1,.36,1) both;
+  font-weight:700;
+  color:var(--green-dark);
+}
+
+/* Карточка повтора прошлого заказа в Профиле */
+.last-order{
+  margin-bottom:18px;
+  padding:14px;
+  border-radius:18px;
+  background:linear-gradient(180deg,#F5FBF4 0%,#ECF7EA 100%);
+  border:1px solid rgba(82,189,72,.35);
+  box-shadow:0 6px 18px -4px rgba(82,189,72,.14),inset 0 1px 0 rgba(255,255,255,.9);
+  animation:slideUpSpring .38s cubic-bezier(.34,1.56,.64,1) both;
+}
+.last-order__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.last-order__head b{font-size:14px;font-weight:800;color:var(--green-dark)}
+.last-order__head span{font-size:14px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.last-order__list{font-size:12.5px;color:var(--muted);line-height:1.4;margin-bottom:12px}
+.last-order__btn{
+  width:100%;
+  height:42px;
+  border-radius:13px;
+  background:linear-gradient(180deg,var(--green-bright) 0%,var(--green) 100%);
+  color:#fff;
+  font-size:13.5px;
+  font-weight:700;
+  border:1px solid rgba(0,0,0,.06);
+  box-shadow:0 4px 12px rgba(82,189,72,.32),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1);
+}
+.last-order__btn:active{transform:scale(.95)}
+
+@keyframes slideUpSpring{0%{opacity:0;transform:translateY(14px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeDrop{0%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes upsellShimmer{0%,65%{left:-100%}100%{left:150%}}
 
 
