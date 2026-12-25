@@ -1,40 +1,60 @@
 (function () {
 
+  const BG = 'https://i.ibb.co/QFXL27sb/IMG-9341.jpg';
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+
   const css = `
 
-    #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:#6DBB5A url('https://i.ibb.co/QFXL27sb/IMG-9341.jpg') center/cover no-repeat;transition:opacity .7s ease,visibility .7s}
-
-    #splash::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(109,187,90,.3),rgba(109,187,90,.88) 45%,rgba(109,187,90,.88) 60%,rgba(109,187,90,.3))}
+    #splash{position:fixed;inset:0;z-index:100;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0b1a0e;transition:opacity .6s ease,visibility .6s}
 
     #splash.hide{opacity:0;visibility:hidden}
 
-    #splash .logo{position:relative;display:flex;align-items:center;gap:10px;font:800 46px/1 Unbounded,Inter,system-ui,sans-serif;color:#fff;letter-spacing:2px}
+    #splash .bg{position:absolute;inset:-3%;background:url('${BG}') center/cover no-repeat;transform:scale(1.08);animation:splashBg 3s ease-out forwards}
 
-    #splash .logo .w{display:inline-block;opacity:0}
+    #splash::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,26,14,.75) 0%,rgba(11,26,14,.35) 35%,rgba(11,26,14,.35) 60%,rgba(11,26,14,.85) 100%)}
 
-    #splash .heart{position:absolute;left:50%;top:-70px;transform:translateX(-50%);font-size:54px;opacity:0}
+    #splash .row{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:100%;padding:0 12px;white-space:nowrap}
 
-    #splash .sub{position:relative;margin-top:22px;color:#fff;font:500 17px/1.3 Inter,system-ui,sans-serif;opacity:0}
+    #splash .w{display:inline-block;font:800 clamp(30px,11vw,52px)/1 Unbounded,Inter,system-ui,sans-serif;color:#fff;letter-spacing:1px;text-shadow:0 4px 20px rgba(0,0,0,.5)}
 
-    #splash .slide-l{animation:fromLeft .7s cubic-bezier(.2,.8,.2,1) .2s forwards}
+    #splash .left{opacity:0;transform:translateX(-110vw);animation:wordLeft .6s cubic-bezier(.3,1.4,.5,1) 0s forwards}
 
-    #splash .slide-r{animation:fromRight .7s cubic-bezier(.2,.8,.2,1) .2s forwards}
+    #splash .right{opacity:0;transform:translateX(110vw);animation:wordRight .6s cubic-bezier(.3,1.4,.5,1) 0s forwards}
 
-    #splash .drop{animation:drop .8s cubic-bezier(.3,1.4,.6,1) .8s forwards}
+    #splash .heart{position:absolute;left:50%;top:-40vh;transform:translateX(-50%);font-size:clamp(28px,9vw,44px);line-height:1;filter:drop-shadow(0 6px 14px rgba(255,77,77,.6));opacity:0;animation:heartFall .55s cubic-bezier(.3,1.5,.6,1) .55s forwards}
 
-    #splash .fade{animation:fadeIn .6s ease 1.5s forwards}
+    #splash .sub{position:absolute;left:0;right:0;top:calc(50% + clamp(40px,12vw,60px));z-index:2;text-align:center;font:500 clamp(13px,3.8vw,16px)/1.3 Inter,system-ui,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);opacity:0;animation:subIn .5s ease .9s forwards}
 
-    @keyframes fromLeft{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
+    @keyframes splashBg{from{transform:scale(1.08)}to{transform:scale(1)}}
 
-    @keyframes fromRight{from{opacity:0;transform:translateX(140px)}to{opacity:1;transform:none}}
+    @keyframes wordLeft{0%{opacity:1;transform:translateX(-110vw)}45%{opacity:1;transform:translateX(0)}60%{transform:translateX(-6px)}75%{transform:translateX(6px)}100%{opacity:1;transform:translateX(-10px)}}
 
-    @keyframes drop{0%{opacity:0;top:-70px}60%{opacity:1}100%{opacity:1;top:-6px}}
+    @keyframes wordRight{0%{opacity:1;transform:translateX(110vw)}45%{opacity:1;transform:translateX(0)}60%{transform:translateX(6px)}75%{transform:translateX(-6px)}100%{opacity:1;transform:translateX(10px)}}
 
-    @keyframes fadeIn{to{opacity:1}}
+    @keyframes heartFall{0%{opacity:0;top:-40vh}30%{opacity:1}75%{top:calc(50% - clamp(16px,5vw,22px))}88%{top:calc(50% - clamp(16px,5vw,22px) - 8px)}100%{opacity:1;top:calc(50% - clamp(16px,5vw,22px))}}
 
-    @media (prefers-reduced-motion:reduce){#splash *{animation:none!important;opacity:1!important}#splash .heart{top:-6px}}
+    @keyframes subIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+    @media (prefers-reduced-motion:reduce){
+
+      #splash .bg{animation:none}
+
+      #splash .left,#splash .right,#splash .heart,#splash .sub{animation:none;opacity:1;transform:none}
+
+      #splash .left{transform:translateX(-10px)}
+
+      #splash .right{transform:translateX(10px)}
+
+      #splash .heart{top:calc(50% - clamp(16px,5vw,22px))}
+
+    }
 
   `;
+
+
 
   const style = document.createElement('style');
 
@@ -52,17 +72,19 @@
 
   splash.innerHTML = `
 
-    <div class="logo">
+    <div class="bg"></div>
 
-      <span class="slide-l" style="opacity:0">СУШИ</span>
+    <div class="row">
 
-      <span class="heart drop">❤️</span>
+      <span class="w left">СУШИ</span>
 
-      <span class="slide-r" style="opacity:0">LOVE</span>
+      <span class="w right">LOVE</span>
 
     </div>
 
-    <div class="sub fade">Сет магазина японский кухни</div>`;
+    <span class="heart">❤️</span>
+
+    <div class="sub">сеть магазинов японской кухни</div>`;
 
   document.body.prepend(splash);
 
@@ -74,10 +96,12 @@
 
     splash.classList.add('hide');
 
-    setTimeout(() => splash.remove(), 800);
+    setTimeout(() => splash.remove(), 700);
 
   };
 
-  setTimeout(finish, Math.max(0, 3000 - (performance.now() - start)));
+  const total = reduce ? 800 : 2400;
+
+  setTimeout(finish, Math.max(0, total - (performance.now() - start)));
 
 })();
