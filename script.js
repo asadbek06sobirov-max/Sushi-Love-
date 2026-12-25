@@ -79,7 +79,8 @@ const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
 const sum = () => Object.entries(cart).reduce((t, [id, q]) => t + byId(id).price * q, 0);
 const fee = () => sum() && sum() < FREE_FROM ? FEE : 0;
 
-const PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F2F2F2"/><text x="200" y="175" font-size="80" text-anchor="middle">🍣</text></svg>');
+const PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 400 400"><rect width="400" height="400" fill="#F8FAFC"/><circle cx="200" cy="200" r="88" fill="#1F2937"/><circle cx="200" cy="200" r="74" fill="#FFFFFF"/><circle cx="200" cy="200" r="34" fill="#F47B20"/><circle cx="188" cy="188" r="10" fill="#52BD48"/></svg>');
+
 
 function photo(p) {
   const img = document.createElement('img');
@@ -110,8 +111,10 @@ function renderCategories() {
 }
 
 function renderSideMenu() {
-  $('sideGrid').innerHTML = CATEGORIES.map(c => `<button type="button" class="side-menu__cat" data-cat="${c}" data-side="1"><span class="side-menu__icon">🍣</span>${c}</button>`).join('');
+  const icon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5"/></svg>';
+  $('sideGrid').innerHTML = CATEGORIES.map(c => `<button type="button" class="side-menu__cat" data-cat="${c}" data-side="1"><span class="side-menu__icon">${icon}</span>${c}</button>`).join('');
 }
+
 
 function renderGrid() {
   const q = $('search').value.trim().toLowerCase().replace(/ё/g, 'е');
@@ -122,7 +125,11 @@ function renderGrid() {
     const card = document.createElement('article');
     card.className = 'product';
     card.dataset.open = p.id;
-    card.innerHTML = `${p.hit ? '<span class="hit">Хит</span>' : ''}<span class="fav" data-fav-toggle="${p.id}" aria-hidden="true">${isFav(p.id) ? '♥' : '♡'}</span><div class="product__body"><h2 class="product__title">${p.name}</h2><p class="product__meta">${weight(p)}</p><div class="product__foot"><b class="product__price">${money(p.price)}</b><div data-control="${p.id}">${control(p.id)}</div></div></div>`;
+    const heart = isFav(p.id)
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+    card.innerHTML = `${p.hit ? '<span class="hit">Хит</span>' : ''}<span class="fav" data-fav-toggle="${p.id}" aria-hidden="true">${heart}</span><div class="product__body"><h2 class="product__title">${p.name}</h2><p class="product__meta">${weight(p)}</p><div class="product__foot"><b class="product__price">${money(p.price)}</b><div data-control="${p.id}">${control(p.id)}</div></div></div>`;
+
     card.prepend(photo(p));
     return card;
   }));
