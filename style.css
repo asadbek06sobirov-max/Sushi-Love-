@@ -48,7 +48,7 @@ h3{font-size:14px;margin:22px 0 10px}
 .cartbar{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom));width:60%;min-width:210px;max-width:300px;padding:11px 16px;border-radius:99px;display:flex;align-items:center;justify-content:space-between;font-size:14px;box-shadow:0 8px 22px rgba(86,185,77,.42)}
 
 
-.btn:disabled{opacity:.5}
+
 .overlay{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45)}
 .sheet{position:fixed;z-index:11;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;background:#fff;color:var(--text);border-radius:24px 24px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .3s ease,visibility .3s}
 .sheet.open{transform:none;visibility:visible}
@@ -56,12 +56,62 @@ h3{font-size:14px;margin:22px 0 10px}
 .sheet__title{font-size:18px;margin-bottom:16px;color:var(--text)}
 .detail img{clear:both;display:block;width:100%;aspect-ratio:1/1;object-fit:contain;margin:44px 0 14px}
 .detail p{color:var(--muted);margin:8px 0 16px}
-.card,.delivery,.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
-.delivery{clear:both;margin-bottom:12px;font-size:13px}
-.progress{height:6px;border-radius:9px;background:#EEEEEE;margin-top:8px;overflow:hidden}
-.progress i{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
-.row,.item{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.item{margin-bottom:8px}
+.card,
+.delivery,
+.item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.delivery {
+  clear: both;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.progress {
+  height: 6px;
+  border-radius: 99px;
+  background: #EEEEEE;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--green), var(--orange));
+  border-radius: 99px;
+  transition: width .4s cubic-bezier(.22,1,.36,1);
+}
+
+.row,
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.item {
+  margin-bottom: 10px;
+  transition: background .2s;
+}
+
+.item b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.item small {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
 small{display:block;color:var(--muted);font-size:12px}
 .extras{display:flex;gap:8px;overflow-x:auto}
 .extra{flex:none;width:130px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
@@ -73,7 +123,43 @@ form input:focus,form textarea:focus{border-color:var(--green)}
 .segmented span{display:block;text-align:center;padding:10px 4px;border-radius:11px;font-size:13px}
 .segmented input:checked+span{background:var(--green);color:#fff;font-weight:600}
 .error{color:var(--red);font-size:13px;min-height:18px}
-.summary{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin:6px 0 12px}
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 17px;
+  margin: 14px 0 16px;
+  padding: 14px 16px;
+  background: #F7F7F7;
+  border-radius: 14px;
+}
+
+.summary span:last-child {
+  color: var(--green-dark);
+  font-size: 18px;
+}
+
+.btn {
+  width: 100%;
+  border-radius: 16px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  padding: 16px;
+  font-size: 16px;
+  box-shadow: 0 6px 18px rgba(86,185,77,.35);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+.btn:disabled {
+  opacity: .5;
+  box-shadow: none;
+}
 .modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.6)}
 .modal__box{width:100%;max-width:340px;text-align:center;background:#fff;border-radius:24px;padding:28px 20px}
 .modal__box p{color:var(--muted);margin:8px 0 20px}
