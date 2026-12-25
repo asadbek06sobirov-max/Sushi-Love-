@@ -157,13 +157,12 @@ function toggleFav(id) {
 
 function renderCart() {
   const s = sum();
-  $('cartItems').innerHTML = Object.entries(cart).map(([id, q]) => {
-    const p = byId(id);
-    return `<div class="item"><div><b>${p.name}</b><small>${money(p.price * q)}</small></div>${stepper(id)}</div>`;
-  }).join('') || '<p class="empty">Корзина пуста</p>';
-  $('extras').innerHTML = EXTRAS.map(e => {
+  $('extras').innerHTML = EXTRAS.map((e, i) => {
   const q = cart[e.id] || 0;
-  return `<button type="button" class="extra ${q ? 'on' : ''}" data-act="1" data-id="${e.id}"><span>${e.name}</span><b>+ ${money(e.price)}${q ? ` · ${q}` : ''}</b></button>`;
+  const isSplit = e.id === 'extra-set';
+  const cls = ['extra', q ? 'on' : '', isSplit ? 'extra--split' : ''].filter(Boolean).join(' ');
+  const badge = isSplit ? '<i class="extra__split" aria-hidden="true">50/50</i>' : '';
+  return `<button type="button" class="${cls}" data-act="1" data-id="${e.id}"><span class="extra__n">${i + 1}.</span><span class="extra__title">${e.name}</span>${badge}<b>+${money(e.price)}${q ? ` · ${q}` : ''}</b></button>`;
 }).join('');
   $('deliveryText').textContent = s >= FREE_FROM ? 'Доставка бесплатно 🎉' : `До бесплатной доставки ${money(FREE_FROM - s)}`;
   $('deliveryProgress').style.width = Math.min(100, s / FREE_FROM * 100) + '%';
