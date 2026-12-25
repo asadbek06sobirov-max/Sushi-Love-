@@ -128,6 +128,8 @@
 
   <button class="sheet__close" type="button" data-close aria-label="Закрыть">✕</button>
   <h2 class="sheet__title">Профиль</h2>
+      <div id="lastOrderBox"></div>
+
   <form id="profileForm" novalidate>
     <h3>Ваши данные</h3>
     <input name="name" placeholder="Ваше имя" autocomplete="name">
@@ -167,12 +169,19 @@
 
     <h3>Добавить к заказу</h3>
     <div class="extras" id="extras"></div>
-
     <form id="orderForm" novalidate>
+          <div id="upsellBox"></div>
+
       <h3>Доставка</h3>
       <input name="name" placeholder="Ваше имя" autocomplete="name">
       <input name="phone" id="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
       <input name="address" placeholder="Улица, дом, подъезд, квартира" autocomplete="street-address" required>
+            <div class="segmented" id="timeModeSeg">
+        <label><input type="radio" name="timeMode" value="Быстрее" checked><span>Как можно быстрее</span></label>
+        <label><input type="radio" name="timeMode" value="Ко времени"><span>Ко времени</span></label>
+      </div>
+      <input name="deliveryTime" id="deliveryTime" type="time" value="19:00" hidden>
+
 
       <div class="segmented">
         <label><input type="radio" name="payment" value="Картой курьеру" checked><span>Картой</span></label>
