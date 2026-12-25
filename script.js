@@ -16,6 +16,10 @@ const SETS = [
 const CATEGORIES = ['СЕТЫ','БЕНТО LOVE','ПРЕМИУМ СЕТЫ','РОЛЛЫ','СУШИ','ПИЦЦА','КОМБО','ВОК И ПОКЕ','ВЕГЕТАРИАНСКОЕ','ЗАКУСКИ','СУПЫ','СОУСЫ'];
 
 const EXTRAS = [
+  {id:'extra-set', name:'Набор (соевый, имбирь, васаби)', price:95},
+  {id:'sauce-soy', name:'Соевый соус', price:40},
+  {id:'ginger', name:'Имбирь', price:40},
+  {id:'wasabi', name:'Васаби', price:40},
   {id:'sauce-cheese', name:'Соус Сырный', price:90},
   {id:'sauce-garlic', name:'Соус Чесночный', price:90}
 ];
@@ -31,6 +35,42 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
 const cart = load('sl_cart', {});
+const MAX_QTY = 30;
+let lastRemoved = null;
+let undoTimer = null;
+
+function clearUndo() {
+  clearTimeout(undoTimer);
+  undoTimer = null;
+  lastRemoved = null;
+  const bar = $('undoBar');
+  if (bar) bar.hidden = true;
+}
+
+function showUndo(id, qty) {
+  const p = byId(id);
+  if (!p) return;
+  lastRemoved = { id, qty };
+  let bar = $('undoBar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'undoBar';
+    bar.className = 'undo-bar';
+    $('cartSheet').prepend(bar);
+  }
+  bar.innerHTML = `<span>Удалили «${p.name}» (${qty} шт)</span><button type="button" id="undoBtn">Вернуть</button>`;
+  bar.hidden = false;
+  $('undoBtn').onclick = () => {
+    if (!lastRemoved) return;
+    cart[lastRemoved.id] = Math.min(MAX_QTY, (cart[lastRemoved.id] || 0) + lastRemoved.qty);
+    save('sl_cart', cart);
+    clearUndo();
+    haptic();
+    refresh();
+  };
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(clearUndo, 4500);
+}
 Object.keys(cart).forEach(id => { if (!byId(id)) delete cart[id]; });
 const favs = load('sl_fav', []);
 let category = 'СЕТЫ', persons = 1, opened = null, detailId = null;
@@ -57,7 +97,11 @@ function photo(p) {
   return img;
 }
 
-const stepper = id => `<div class="stepper"><button type="button" data-act="-1" data-id="${id}">−</button><span>${cart[id]}</span><button type="button" data-act="1" data-id="${id}">+</button></div>`;
+function stepper(id) {
+  const q = cart[id] || 0;
+  const plusDisabled = q >= MAX_QTY ? ' disabled aria-disabled="true"' : '';
+  return `<div class="stepper"><button type="button" data-act="-1" data-id="${id}" aria-label="Уменьшить">−</button><span>${q}</span><button type="button" data-act="1" data-id="${id}"${plusDisabled} aria-label="Увеличить">+</button></div>`;
+}
 const control = id => cart[id] ? stepper(id) : `<button type="button" class="add" data-act="1" data-id="${id}" aria-label="Добавить"></button>`;
 const weight = p => p.weight ? p.weight + ' г.' : '';
 
@@ -118,7 +162,10 @@ function renderCart() {
     const p = byId(id);
     return `<div class="item"><div><b>${p.name}</b><small>${money(p.price * q)}</small></div>${stepper(id)}</div>`;
   }).join('') || '<p class="empty">Корзина пуста</p>';
-  $('extras').innerHTML = EXTRAS.map(e => `<button type="button" class="extra" data-act="1" data-id="${e.id}">${e.name}<b>+ ${money(e.price)}</b></button>`).join('');
+  $('extras').innerHTML = EXTRAS.map(e => {
+  const q = cart[e.id] || 0;
+  return `<button type="button" class="extra ${q ? 'on' : ''}" data-act="1" data-id="${e.id}"><span>${e.name}</span><b>+ ${money(e.price)}${q ? ` · ${q}` : ''}</b></button>`;
+}).join('');
   $('deliveryText').textContent = s >= FREE_FROM ? 'Доставка бесплатно 🎉' : `До бесплатной доставки ${money(FREE_FROM - s)}`;
   $('deliveryProgress').style.width = Math.min(100, s / FREE_FROM * 100) + '%';
   $('persons').textContent = persons;
@@ -164,13 +211,27 @@ function refresh() {
 }
 
 function change(id, delta) {
-  const q = Math.min(30, (cart[id] || 0) + delta);
-  if (q > 0) cart[id] = q; else delete cart[id];
+  const prev = cart[id] || 0;
+  if (delta < 0 && prev === 1 && opened === 'cartSheet') {
+    delete cart[id];
+    save('sl_cart', cart);
+    showUndo(id, 1);
+    haptic();
+    refresh();
+    return;
+  }
+  const next = Math.min(MAX_QTY, Math.max(0, prev + delta));
+  if (next === prev) return;
+  if (next > 0) {
+    cart[id] = next;
+    if (lastRemoved && lastRemoved.id === id) clearUndo();
+  } else {
+    delete cart[id];
+  }
   save('sl_cart', cart);
   haptic();
   refresh();
 }
-
 
 function closeSheets() {
   opened = null;
