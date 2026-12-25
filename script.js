@@ -16,12 +16,11 @@ const SETS = [
 const CATEGORIES = ['СЕТЫ','БЕНТО LOVE','ПРЕМИУМ СЕТЫ','РОЛЛЫ','СУШИ','ПИЦЦА','КОМБО','ВОК И ПОКЕ','ВЕГЕТАРИАНСКОЕ','ЗАКУСКИ','СУПЫ','СОУСЫ'];
 
 const EXTRAS = [
-  {id:'extra-set', name:'Набор (соевый, имбирь, васаби)', price:95},
+  {id:'extra-set', name:'Набор топпингов', price:95},
   {id:'sauce-soy', name:'Соевый соус', price:40},
   {id:'ginger', name:'Имбирь', price:40},
   {id:'wasabi', name:'Васаби', price:40},
-  {id:'sauce-cheese', name:'Соус Сырный', price:90},
-  {id:'sauce-garlic', name:'Соус Чесночный', price:90}
+  {id:'sauce-cheese', name:'Сырный соус', price:90}
 ];
 const ALL = [...SETS, ...EXTRAS];
 const byId = id => ALL.find(p => p.id === id);
