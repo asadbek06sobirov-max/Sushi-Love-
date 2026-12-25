@@ -145,7 +145,7 @@ function updateButtons() {
   $('cartCount').textContent = n;
   $('cartCountTop2').textContent = n;
   $('cartTotal').textContent = money(s);
-  $('cartBar').hidden = inTg || !n || !!opened;
+    $('cartBar').hidden = !n || !!opened;
   setNavBadge('cart', n);
   setNavBadge('fav', favs.length);
   if ($('topPerkFill')) {
@@ -154,14 +154,7 @@ function updateButtons() {
     $('topPerkText').textContent = s >= FREE_FROM ? 'Бесплатная доставка активна 🎉' : 'До бесплатной доставки';
     $('topPerkLeft').textContent = s >= FREE_FROM ? '0 ₽' : 'ещё ' + money(FREE_FROM - s);
   }
-  if (!inTg) return;
-  const inCart = opened === 'cartSheet';
-  tg.MainButton.setParams({
-    text: inCart ? `Заказать · ${money(s + fee())}` : `Корзина · ${n} · ${money(s)}`,
-    color: '#56B94D',
-    text_color: '#FFFFFF'
-  });
-  if (n && opened !== 'productSheet') tg.MainButton.show(); else tg.MainButton.hide();
+  if (inTg) tg.MainButton.hide();
 }
 
 function refresh() {
