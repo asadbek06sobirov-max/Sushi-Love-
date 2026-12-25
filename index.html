@@ -28,17 +28,18 @@
         <div class="cart-count" id="cartCountTop"><b id="cartCountTop2">0</b>UDS</div>
       </div>
     </header>
-
     <nav class="categories" id="categories"></nav>
-        <div class="top-perk" id="topPerk">
-      <div class="top-perk__row"><span id="topPerkText">До бесплатной доставки</span><b id="topPerkLeft">1 800 ₽</b></div>
-      <div class="top-perk__bar"><i id="topPerkFill"></i></div>
-    </div>
 
         <div class="top-perk" id="topPerk">
       <div class="top-perk__row"><span id="topPerkText">До бесплатной доставки</span><b id="topPerkLeft">1 800 ₽</b></div>
       <div class="top-perk__bar"><i id="topPerkFill"></i></div>
     </div>
+
+            <button class="cartbar" id="cartBar" type="button" hidden>
+      <span>Корзина · <b id="cartCount">0</b></span>
+      <b id="cartTotal">0 ₽</b>
+    </button>
+
 
 
     <main>
@@ -46,10 +47,6 @@
       <p class="empty" id="empty" hidden>Ничего не нашлось</p>
     </main>
 
-    <button class="cartbar" id="cartBar" type="button" hidden>
-      <span>Корзина · <b id="cartCount">0</b></span>
-      <b id="cartTotal">0 ₽</b>
-    </button>
   </div>
 
   <nav class="bottom-nav" aria-label="Основная навигация">
