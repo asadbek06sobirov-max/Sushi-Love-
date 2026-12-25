@@ -1,6 +1,6 @@
 (function () {
   const css = `
-    #splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#6DBB5A url('images/splash.jpg') center/cover no-repeat;transition:opacity .7s ease,visibility .7s}
+    #splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#6DBB5A url('https://i.ibb.co/qLYfx8K3/IMG-9340.jpg') center/cover no-repeat;transition:opacity .7s ease,visibility .7s}
     #splash::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(109,187,90,.25),rgba(109,187,90,.9) 55%,rgba(109,187,90,.25))}
     #splash.hide{opacity:0;visibility:hidden}
     #splash .wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;animation:splashIn .9s cubic-bezier(.2,.8,.2,1) both}
