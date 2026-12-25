@@ -157,13 +157,17 @@ function toggleFav(id) {
 
 function renderCart() {
   const s = sum();
-  $('extras').innerHTML = EXTRAS.map((e, i) => {
-  const q = cart[e.id] || 0;
-  const isSplit = e.id === 'extra-set';
-  const cls = ['extra', q ? 'on' : '', isSplit ? 'extra--split' : ''].filter(Boolean).join(' ');
-  const badge = isSplit ? '<i class="extra__split" aria-hidden="true">50/50</i>' : '';
-  return `<button type="button" class="${cls}" data-act="1" data-id="${e.id}"><span class="extra__n">${i + 1}.</span><span class="extra__title">${e.name}</span>${badge}<b>+${money(e.price)}${q ? ` · ${q}` : ''}</b></button>`;
-}).join('');
+    $('extras').innerHTML = EXTRAS.map(e => {
+    const q = cart[e.id] || 0;
+    const isSplit = e.id === 'extra-set';
+    const cls = ['extra', q ? 'on' : '', isSplit ? 'extra--split' : ''].filter(Boolean).join(' ');
+    const badge = isSplit ? '<i class="extra__split" aria-hidden="true">50/50</i>' : '';
+    const btn = q
+      ? `<div class="extra__stepper"><button type="button" data-act="-1" data-id="${e.id}" aria-label="Уменьшить">−</button><span>${q}</span><button type="button" data-act="1" data-id="${e.id}" aria-label="Увеличить">+</button></div>`
+      : `<button type="button" class="extra__add" data-act="1" data-id="${e.id}">+${money(e.price)}</button>`;
+    return `<div class="${cls}">${badge}<span class="extra__title">${e.name}</span>${btn}</div>`;
+  }).join('');
+
   $('deliveryText').textContent = s >= FREE_FROM ? 'Доставка бесплатно 🎉' : `До бесплатной доставки ${money(FREE_FROM - s)}`;
   $('deliveryProgress').style.width = Math.min(100, s / FREE_FROM * 100) + '%';
   $('persons').textContent = persons;
@@ -210,7 +214,8 @@ function refresh() {
 
 function change(id, delta) {
   const prev = cart[id] || 0;
-  if (delta < 0 && prev === 1 && opened === 'cartSheet') {
+    if (delta < 0 && prev === 1 && opened === 'cartSheet' && !EXTRAS.some(e => e.id === id)) {
+
     delete cart[id];
     save('sl_cart', cart);
     showUndo(id, 1);
