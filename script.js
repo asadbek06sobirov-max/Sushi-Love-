@@ -257,11 +257,16 @@ document.addEventListener('click', e => {
     if (to === 'cart') return openSheet('cartSheet');
     if (to === 'fav') { renderFav(); return openSheet('favSheet'); }
     if (to === 'profile') return openProfile();
-    if (to === 'catalog') { closeSheets(); return window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        if (to === 'catalog') { closeSheets(); return window.scrollTo({ top: 0, behavior: 'smooth' }); }
     return;
   }
+  if (e.target.closest('[data-close]') || e.target.id === 'overlay') { haptic(); return closeSheets(); }
+  const card = e.target.closest('[data-open]');
+  if (card && !e.target.closest('[data-control]')) { detailId = card.dataset.open; renderDetail(); openSheet('productSheet'); }
+});
 
 $('menuBtn').addEventListener('click', () => { haptic(); openSideMenu(true); });
+
 $('sideClose').addEventListener('click', () => openSideMenu(false));
 $('search').addEventListener('input', renderGrid);
 $('cartBar').addEventListener('click', () => openSheet('cartSheet'));
