@@ -155,10 +155,12 @@ function change(id, delta) {
   refresh();
 }
 
+
 function closeSheets() {
   opened = null;
   document.querySelectorAll('.sheet').forEach(s => { s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); });
   $('sideMenu').classList.remove('open');
+  document.body.classList.remove('menu-opened');
   $('overlay').hidden = true;
   document.body.style.overflow = '';
   updateButtons();
@@ -181,13 +183,16 @@ function openSideMenu(open) {
     closeSheets();
     $('sideMenu').classList.add('open');
     $('sideMenu').setAttribute('aria-hidden', 'false');
+    document.body.classList.add('menu-opened');
     $('overlay').hidden = false;
   } else {
     $('sideMenu').classList.remove('open');
     $('sideMenu').setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('menu-opened');
     $('overlay').hidden = true;
   }
 }
+
 
 function formatPhone(value) {
   let d = value.replace(/\D/g, '');
