@@ -45,7 +45,8 @@ h3{font-size:14px;margin:22px 0 10px}
 .stepper button{width:36px;height:36px;font-size:22px;color:#fff}
 .empty{text-align:center;color:var(--muted);padding:40px}
 .cartbar,.btn{width:100%;border-radius:16px;background:var(--green);color:#fff;font-weight:700;padding:16px}
-.cartbar{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:488px;display:flex;justify-content:space-between;box-shadow:0 10px 24px rgba(86,185,77,.35)}
+.cartbar{position:sticky;top:calc(54px + env(safe-area-inset-top));z-index:7;margin:10px auto 0;width:60%;min-width:210px;max-width:300px;padding:11px 16px;border-radius:99px;display:flex;align-items:center;justify-content:space-between;font-size:14px;box-shadow:0 8px 20px rgba(86,185,77,.38)}
+
 .btn:disabled{opacity:.5}
 .overlay{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45)}
 .sheet{position:fixed;z-index:11;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;background:#fff;color:var(--text);border-radius:24px 24px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .3s ease,visibility .3s}
