@@ -60,9 +60,17 @@
     <div class="side-menu__grid" id="sideGrid"></div>
     <div class="side-menu__phone">+7 (980) 475-77-88</div>
   </aside>
-
   <div class="overlay" id="overlay" hidden></div>
-<section class="sheet" id="profileSheet" aria-hidden="true">
+
+  <section class="sheet" id="favSheet" aria-hidden="true">
+    <button class="sheet__close" type="button" data-close aria-label="Закрыть">✕</button>
+    <h2 class="sheet__title">Избранное</h2>
+    <div id="favItems"></div>
+  </section>
+
+  <section class="sheet" id="profileSheet" aria-hidden="true">
+
+
   <button class="sheet__close" type="button" data-close aria-label="Закрыть">✕</button>
   <h2 class="sheet__title">Профиль</h2>
   <form id="profileForm" novalidate>
