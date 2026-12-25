@@ -1,28 +1,31 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0D0D0F">
+  <meta name="theme-color" content="#56B94D">
   <title>Sushi Love</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <div class="app">
-    <header class="header glass">
+    <header class="header">
       <div class="header__row">
-        <h1 class="logo">Sushi <span>Love</span></h1>
-        <span class="badge">🛵 ~45 мин</span>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню"><i></i><i></i><i></i></button>
+        <h1 class="logo">Sushi <span>Love</span><small>сеть магазинов японской кухни</small></h1>
+        <span style="width:40px"></span>
       </div>
-      <input class="search" id="search" type="search" placeholder="Поиск по меню" autocomplete="off">
+      <div class="search-row">
+        <input class="search" id="search" type="search" placeholder="Поиск по меню" autocomplete="off">
+        <div class="cart-count" id="cartCountTop"><b id="cartCountTop2">0</b>UDS</div>
+      </div>
     </header>
 
-    <nav class="categories glass" id="categories"></nav>
+    <nav class="categories" id="categories"></nav>
 
     <main>
       <div class="grid" id="grid"></div>
@@ -34,6 +37,29 @@
       <b id="cartTotal">0 ₽</b>
     </button>
   </div>
+
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <button type="button" class="on" data-nav="catalog"><span class="ico">▤</span>Каталог</button>
+    <button type="button" data-nav="cart"><span class="ico">🛒</span>Корзина</button>
+    <button type="button" data-nav="fav"><span class="ico">♡</span>Избранное</button>
+    <button type="button" data-nav="profile"><span class="ico">👤</span>Профиль</button>
+  </nav>
+
+  <aside class="side-menu" id="sideMenu" aria-hidden="true">
+    <div class="side-menu__top">
+      <span style="width:36px"></span>
+      <div class="side-menu__shop">
+        <b>Ваш магазин</b>
+        <small>Лесной | Пушкина 8Б</small>
+      </div>
+      <button class="side-menu__close" id="sideClose" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="side-menu__links">
+      <button type="button" data-nav="promo">Акции</button>
+    </div>
+    <div class="side-menu__grid" id="sideGrid"></div>
+    <div class="side-menu__phone">+7 (980) 475-77-88</div>
+  </aside>
 
   <div class="overlay" id="overlay" hidden></div>
 
@@ -96,6 +122,7 @@
       <button class="btn" type="button" id="successClose">Хорошо</button>
     </div>
   </div>
+
 <script src="splash.js"></script>
   <script src="script.js"></script>
 </body>
