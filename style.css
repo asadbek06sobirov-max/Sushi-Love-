@@ -208,4 +208,10 @@ body.menu-opened .bottom-nav{transform:translateX(calc(-50% + 82vw));transition:
 .undo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:#1F1F1F;color:#fff;font-size:13px}
 .undo-bar button{color:#8CE883;font-weight:700;white-space:nowrap}
 .extra.on{border-color:var(--green);background:#F3FAF2}
-.extra{flex:none;width:146px;min-height:76px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;font-size:12.5px;line-height:1.25}
+.extras{display:flex;flex-direction:column;gap:8px;overflow:visible}
+.extra{width:100%;min-height:46px;display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.extra__n{color:var(--muted);font-weight:700;flex:none}
+.extra__title{flex:1;min-width:0;font-weight:600}
+.extra b{color:var(--green-dark);white-space:nowrap;margin-top:0}
+.extra--split{background:#fff;border-color:rgba(86,185,77,.45)}
+.extra__split{font-style:normal;font-size:11px;font-weight:800;color:#fff;padding:4px 8px;border-radius:8px;background:linear-gradient(135deg,var(--green) 0 50%,var(--orange) 50% 100%);flex:none}
