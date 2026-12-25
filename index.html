@@ -49,21 +49,21 @@
 
   </div>
 
-  <nav class="bottom-nav" aria-label="Основная навигация">
-    <button type="button" class="on" data-nav="catalog"><span class="ico">▤</span>Каталог</button>
-    <button type="button" data-nav="cart"><span class="ico">🛒</span>Корзина</button>
-    <button type="button" data-nav="fav"><span class="ico">♡</span>Избранное</button>
-    <button type="button" data-nav="profile"><span class="ico">👤</span>Профиль</button>
+    <nav class="bottom-nav" aria-label="Основная навигация">
+    <button type="button" class="on" data-nav="catalog"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>Каталог</button>
+    <button type="button" data-nav="cart"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>Корзина</button>
+    <button type="button" data-nav="fav"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>Избранное</button>
+    <button type="button" data-nav="profile"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Профиль</button>
   </nav>
 
-    <aside class="side-menu" id="sideMenu" aria-hidden="true">
+  <aside class="side-menu" id="sideMenu" aria-hidden="true">
     <div class="side-menu__top">
-      <button class="side-menu__user" type="button" data-nav="profile" aria-label="Профиль">👤</button>
+      <button class="side-menu__user" type="button" data-nav="profile" aria-label="Профиль"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
       <div class="side-menu__shop">
         <b>Ваш магазин</b>
         <small>Лесной | Пушкина 8Б</small>
       </div>
-      <button class="side-menu__close" id="sideClose" type="button" aria-label="Закрыть">✕</button>
+      <button class="side-menu__close" id="sideClose" type="button" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="side-menu__links">
       <button type="button" data-nav="franchise">ФРАНШИЗА</button>
@@ -71,14 +71,15 @@
     </div>
     <div class="side-menu__grid" id="sideGrid"></div>
     <div class="side-menu__foot">
-      <a class="side-menu__phone" href="tel:+79804757788">📞 +7 (980) 475-77-88</a>
+      <a class="side-menu__phone" href="tel:+79804757788"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+7 (980) 475-77-88</a>
       <div class="side-menu__actions">
-        <button type="button" data-nav="shops"><span>📍</span>Магазины</button>
-        <button type="button" data-nav="fav"><span>♡</span>Избранное</button>
-        <button type="button" data-nav="delivery"><span>🚚</span>Доставка</button>
+        <button type="button" data-nav="shops"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Магазины</button>
+        <button type="button" data-nav="fav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Избранное</button>
+        <button type="button" data-nav="delivery"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Доставка</button>
       </div>
     </div>
   </aside>
+
 
   <div class="overlay" id="overlay" hidden></div>
 
