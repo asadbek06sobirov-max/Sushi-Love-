@@ -297,5 +297,3 @@ renderCategories();
 renderSideMenu();
 renderGrid();
 refresh();
-
- 
