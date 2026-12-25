@@ -292,6 +292,24 @@ if (tg) {
     else openSheet('cartSheet');
   });
 }
+function openProfile() {
+  const s = load('sl_user', {});
+  const f = $('profileForm').elements;
+  f.name.value = s.name || '';
+  f.phone.value = s.phone || '';
+  f.address.value = s.address || '';
+  $('profileMsg').textContent = '';
+  openSheet('profileSheet');
+}
+$('profileForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = $('profileForm').elements;
+  save('sl_user', { name: f.name.value.trim(), phone: f.phone.value, address: f.address.value.trim() });
+  $('profileMsg').textContent = 'Сохранено';
+});
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-nav="profile"]')) openProfile();
+}, true);
 
 renderCategories();
 renderSideMenu();
