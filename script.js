@@ -1,4 +1,3 @@
-
 'use strict';
 const FREE_FROM = 1800, FEE = 99, R2 = 'https://i.ibb.co/';
 
@@ -12,7 +11,9 @@ const SETS = [
   ['ivan','Иван да Марья',2100,3499,'5h7dbLyh/IMG-9211','Филадельфия, Калифорния гриль, Чикен лава, Коралл, хосомаки лосось гриль, Калифорния смайл гриль, Смак гриль, Филадельфия гриль, Курочка гриль, хосомаки кальмар гриль',true],
   ['aristokrat','Аристократ',1130,1649,'S4BjR5sq/IMG-9212','Калифорния смайл гриль, Калифорния в кунжуте, Смак гриль, Безумец гриль, хосомаки с огурцом и с тамаго'],
   ['lyubimka','Любимка',1200,2699,'SwTQz6G8/IMG-9213','Черная жемчужина, Угорь спайси гриль, Филадельфия спайси, Креветка грин, Кальмар унаги гриль']
-].map(([id,name,weight,price,img,text,hit]) => ({id,name,weight,price,img,text,hit,cat:'Сеты'}));
+].map(([id,name,weight,price,img,text,hit]) => ({id,name,weight,price,img,text,hit,cat:'СЕТЫ'}));
+
+const CATEGORIES = ['СЕТЫ','БЕНТО LOVE','ПРЕМИУМ СЕТЫ','РОЛЛЫ','СУШИ','ПИЦЦА','КОМБО','ВОК И ПОКЕ','ВЕГЕТАРИАНСКОЕ','ЗАКУСКИ','СУПЫ','СОУСЫ'];
 
 const EXTRAS = [
   {id:'sauce-cheese', name:'Соус Сырный', price:90},
@@ -31,13 +32,15 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 
 const cart = load('sl_cart', {});
 Object.keys(cart).forEach(id => { if (!byId(id)) delete cart[id]; });
-let category = 'Сеты', persons = 1, opened = null, detailId = null;
+const favs = load('sl_fav', []);
+let category = 'СЕТЫ', persons = 1, opened = null, detailId = null;
 
+const isFav = id => favs.includes(id);
 const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
 const sum = () => Object.entries(cart).reduce((t, [id, q]) => t + byId(id).price * q, 0);
 const fee = () => sum() && sum() < FREE_FROM ? FEE : 0;
 
-const PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#222228"/><text x="200" y="175" font-size="80" text-anchor="middle">🍣</text></svg>');
+const PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F2F2F2"/><text x="200" y="175" font-size="80" text-anchor="middle">🍣</text></svg>');
 
 function photo(p) {
   const img = document.createElement('img');
@@ -55,12 +58,16 @@ function photo(p) {
 }
 
 const stepper = id => `<div class="stepper"><button type="button" data-act="-1" data-id="${id}">−</button><span>${cart[id]}</span><button type="button" data-act="1" data-id="${id}">+</button></div>`;
-const control = id => cart[id] ? stepper(id) : `<button type="button" class="add" data-act="1" data-id="${id}">+ Добавить</button>`;
-const weight = p => p.weight ? p.weight + ' г' : 'Сет';
+const control = id => cart[id] ? stepper(id) : `<button type="button" class="add" data-act="1" data-id="${id}" aria-label="Добавить"></button>`;
+const weight = p => p.weight ? p.weight + ' г.' : '';
 
 function renderCategories() {
-  $('categories').innerHTML = [...new Set(SETS.map(p => p.cat))]
+  $('categories').innerHTML = CATEGORIES
     .map(c => `<button type="button" class="chip ${c === category ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+}
+
+function renderSideMenu() {
+  $('sideGrid').innerHTML = CATEGORIES.map(c => `<button type="button" class="side-menu__cat" data-cat="${c}" data-side="1"><span class="side-menu__icon">🍣</span>${c}</button>`).join('');
 }
 
 function renderGrid() {
@@ -72,7 +79,7 @@ function renderGrid() {
     const card = document.createElement('article');
     card.className = 'product';
     card.dataset.open = p.id;
-    card.innerHTML = `${p.hit ? '<span class="hit">Хит</span>' : ''}<div class="product__body"><h2 class="product__title">${p.name}</h2><p class="product__meta">${weight(p)}</p><div class="product__foot"><b class="product__price">${money(p.price)}</b><div data-control="${p.id}">${control(p.id)}</div></div></div>`;
+    card.innerHTML = `${p.hit ? '<span class="hit">Хит</span>' : ''}<span class="fav" data-fav-toggle="${p.id}" aria-hidden="true">${isFav(p.id) ? '♥' : '♡'}</span><div class="product__body"><h2 class="product__title">${p.name}</h2><p class="product__meta">${weight(p)}</p><div class="product__foot"><b class="product__price">${money(p.price)}</b><div data-control="${p.id}">${control(p.id)}</div></div></div>`;
     card.prepend(photo(p));
     return card;
   }));
@@ -83,9 +90,25 @@ function renderDetail() {
   const p = byId(detailId);
   const box = document.createElement('div');
   box.className = 'detail';
-  box.innerHTML = `<h2 class="sheet__title">${p.name}</h2><b>${money(p.price)} · ${weight(p)}</b><p>${p.text}</p><div data-control="${p.id}">${control(p.id)}</div>`;
+  box.innerHTML = `<h2 class="sheet__title">${p.name}</h2><b>${money(p.price)} · ${weight(p) || 'Сет'}</b><p>${p.text}</p><div data-control="${p.id}">${control(p.id)}</div>`;
   box.prepend(photo(p));
   $('productContent').replaceChildren(box);
+}
+
+function renderFav() {
+  const list = SETS.filter(p => isFav(p.id));
+  $('favItems').innerHTML = list.length
+    ? list.map(p => `<div class="item"><div><b>${p.name}</b><small>${money(p.price)}</small></div><button type="button" class="fav-remove" data-fav-toggle="${p.id}" aria-label="Убрать">✕</button></div>`).join('')
+    : '<p class="empty">Пока ничего не добавлено</p>';
+}
+
+function toggleFav(id) {
+  const i = favs.indexOf(id);
+  if (i >= 0) favs.splice(i, 1); else favs.push(id);
+  save('sl_fav', favs);
+  haptic();
+  renderGrid();
+  if (opened === 'favSheet') renderFav();
 }
 
 function renderCart() {
@@ -105,13 +128,14 @@ function renderCart() {
 function updateButtons() {
   const n = count();
   $('cartCount').textContent = n;
+  $('cartCountTop2').textContent = n;
   $('cartTotal').textContent = money(sum());
   $('cartBar').hidden = inTg || !n || !!opened;
   if (!inTg) return;
   const inCart = opened === 'cartSheet';
   tg.MainButton.setParams({
     text: inCart ? `Заказать · ${money(sum() + fee())}` : `Корзина · ${n} · ${money(sum())}`,
-    color: '#FF4D4D',
+    color: '#56B94D',
     text_color: '#FFFFFF'
   });
   if (n && opened !== 'productSheet') tg.MainButton.show(); else tg.MainButton.hide();
@@ -134,6 +158,7 @@ function change(id, delta) {
 function closeSheets() {
   opened = null;
   document.querySelectorAll('.sheet').forEach(s => { s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); });
+  $('sideMenu').classList.remove('open');
   $('overlay').hidden = true;
   document.body.style.overflow = '';
   updateButtons();
@@ -149,6 +174,19 @@ function openSheet(id) {
   document.body.style.overflow = 'hidden';
   haptic();
   updateButtons();
+}
+
+function openSideMenu(open) {
+  if (open) {
+    closeSheets();
+    $('sideMenu').classList.add('open');
+    $('sideMenu').setAttribute('aria-hidden', 'false');
+    $('overlay').hidden = false;
+  } else {
+    $('sideMenu').classList.remove('open');
+    $('sideMenu').setAttribute('aria-hidden', 'true');
+    $('overlay').hidden = true;
+  }
 }
 
 function formatPhone(value) {
@@ -205,15 +243,29 @@ function submitOrder(event) {
 }
 
 document.addEventListener('click', e => {
+  const tog = e.target.closest('[data-fav-toggle]');
+  if (tog) { e.stopPropagation(); return toggleFav(tog.dataset.favToggle); }
   const act = e.target.closest('[data-act]');
   if (act) return change(act.dataset.id, Number(act.dataset.act));
-  const chip = e.target.closest('[data-cat]');
+  const side = e.target.closest('[data-side]');
+  if (side) { category = side.dataset.cat; $('search').value = ''; openSideMenu(false); renderCategories(); return renderGrid(); }
+  const chip = e.target.closest('.chip');
   if (chip) { category = chip.dataset.cat; $('search').value = ''; haptic(); renderCategories(); return renderGrid(); }
+  const nav = e.target.closest('[data-nav]');
+  if (nav) {
+    const to = nav.dataset.nav;
+    if (to === 'cart') return openSheet('cartSheet');
+    if (to === 'fav') { renderFav(); return openSheet('favSheet'); }
+    if (to === 'catalog') { openSideMenu(false); return window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    return;
+  }
   if (e.target.closest('[data-close]') || e.target.id === 'overlay') { haptic(); return closeSheets(); }
   const card = e.target.closest('[data-open]');
-  if (card) { detailId = card.dataset.open; renderDetail(); openSheet('productSheet'); }
+  if (card && !e.target.closest('[data-control]')) { detailId = card.dataset.open; renderDetail(); openSheet('productSheet'); }
 });
 
+$('menuBtn').addEventListener('click', () => { haptic(); openSideMenu(true); });
+$('sideClose').addEventListener('click', () => openSideMenu(false));
 $('search').addEventListener('input', renderGrid);
 $('cartBar').addEventListener('click', () => openSheet('cartSheet'));
 $('successClose').addEventListener('click', () => { $('successModal').hidden = true; });
@@ -242,7 +294,8 @@ if (tg) {
 }
 
 renderCategories();
+renderSideMenu();
 renderGrid();
 refresh();
 
-
+ 
