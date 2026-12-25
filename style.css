@@ -12,10 +12,10 @@ h3{font-size:14px;margin:22px 0 10px}
 .header__row{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px}
 .menu-btn{width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;gap:5px;align-items:flex-start}
 .menu-btn i{display:block;width:26px;height:3px;border-radius:2px;background:#fff}
-.logo{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;color:#fff}
-.logo__main{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:Unbounded,Inter,sans-serif;font-size:23px;font-weight:800;color:#fff;letter-spacing:.5px;line-height:1}
-.logo__heart{width:28px;height:25px;flex-shrink:0;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))}
-.logo small{display:block;font:500 11.5px/1.2 Inter,system-ui,sans-serif;color:#ffffff;opacity:.98;letter-spacing:.1px;margin-top:4px}
+.logo{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;color:#ffffff!important}
+.logo__main{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:Unbounded,Inter,sans-serif;font-size:18px;font-weight:800;color:#ffffff!important;letter-spacing:.3px;line-height:1}
+.logo__heart{width:23px;height:21px;flex-shrink:0;display:block;transform:translateY(-.5px)}
+.logo small{display:block;font:500 10.5px/1.2 Inter,system-ui,sans-serif;color:#ffffff!important;opacity:1!important;letter-spacing:.1px;margin-top:3px}
 
 .badge{display:none}
 .search-row{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px}
