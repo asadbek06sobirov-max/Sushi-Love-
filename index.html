@@ -49,9 +49,9 @@
     <button type="button" data-nav="profile"><span class="ico">👤</span>Профиль</button>
   </nav>
 
-  <aside class="side-menu" id="sideMenu" aria-hidden="true">
+    <aside class="side-menu" id="sideMenu" aria-hidden="true">
     <div class="side-menu__top">
-      <span style="width:36px"></span>
+      <button class="side-menu__user" type="button" data-nav="profile" aria-label="Профиль">👤</button>
       <div class="side-menu__shop">
         <b>Ваш магазин</b>
         <small>Лесной | Пушкина 8Б</small>
@@ -59,11 +59,20 @@
       <button class="side-menu__close" id="sideClose" type="button" aria-label="Закрыть">✕</button>
     </div>
     <div class="side-menu__links">
-      <button type="button" data-nav="promo">Акции</button>
+      <button type="button" data-nav="franchise">ФРАНШИЗА</button>
+      <button type="button" data-nav="promo">АКЦИИ</button>
     </div>
     <div class="side-menu__grid" id="sideGrid"></div>
-    <div class="side-menu__phone">+7 (980) 475-77-88</div>
+    <div class="side-menu__foot">
+      <a class="side-menu__phone" href="tel:+79804757788">📞 +7 (980) 475-77-88</a>
+      <div class="side-menu__actions">
+        <button type="button" data-nav="shops"><span>📍</span>Магазины</button>
+        <button type="button" data-nav="fav"><span>♡</span>Избранное</button>
+        <button type="button" data-nav="delivery"><span>🚚</span>Доставка</button>
+      </div>
+    </div>
   </aside>
+
   <div class="overlay" id="overlay" hidden></div>
 
   <section class="sheet" id="favSheet" aria-hidden="true">
