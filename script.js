@@ -178,6 +178,7 @@ function renderCart() {
   $('summary').innerHTML = `<span>Итого${fee() ? ' с доставкой ' + money(FEE) : ''}</span><span>${money(s + fee())}</span>`;
   $('submitBtn').disabled = !s;
 
+
 const upBox = $('upsellBox');
 if (upBox) {
 const need = FREE_FROM - s;
