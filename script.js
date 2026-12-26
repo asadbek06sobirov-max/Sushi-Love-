@@ -315,7 +315,7 @@ function submitOrder(event) {
   if (address.length < 5) return error('Введите адрес доставки');
   error('');
 
-  const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
+    const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
   const order = {
     items: Object.entries(cart).map(([id, qty]) => ({ name: byId(id).name, qty, price: byId(id).price })),
     persons,
@@ -325,9 +325,16 @@ function submitOrder(event) {
     username: user.username ? '@' + user.username : '',
     phone,
     address: address.slice(0, 200),
+    delivery_time: f.timeMode.value === 'Ко времени' ? ('К ' + f.deliveryTime.value) : 'Как можно быстрее',
     payment: f.payment.value,
     comment: f.comment.value.trim()
   };
+  save('sl_last_order', {
+    items: { ...cart },
+    persons,
+    total: order.total,
+    summary: order.items.map(i => `${i.name} ×${i.qty}`).join(', ')
+  });
   const data = JSON.stringify(order);
   if (new TextEncoder().encode(data).length > 4096) return error('Слишком длинный заказ, сократите комментарий');
 
@@ -360,7 +367,7 @@ document.addEventListener('click', e => {
     if (to === 'cart') return openSheet('cartSheet');
     if (to === 'fav') { renderFav(); return openSheet('favSheet'); }
     if (to === 'profile') return openProfile();
-        if (to === 'catalog') { closeSheets(); return window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (to === 'catalog') { closeSheets(); return window.scrollTo({ top: 0, behavior: 'smooth' }); }
     return;
   }
   if (e.target.closest('[data-close]') || e.target.id === 'overlay') { haptic(); return closeSheets(); }
@@ -369,7 +376,6 @@ document.addEventListener('click', e => {
 });
 
 $('menuBtn').addEventListener('click', () => { haptic(); openSideMenu(true); });
-
 $('sideClose').addEventListener('click', () => openSideMenu(false));
 $('search').addEventListener('input', renderGrid);
 $('cartBar').addEventListener('click', () => openSheet('cartSheet'));
@@ -397,6 +403,7 @@ if (tg) {
     else openSheet('cartSheet');
   });
 }
+
 function openProfile() {
   const s = load('sl_user', {});
   const f = $('profileForm').elements;
@@ -404,8 +411,29 @@ function openProfile() {
   f.phone.value = s.phone || '';
   f.address.value = s.address || '';
   $('profileMsg').textContent = '';
+
+  const last = load('sl_last_order', null);
+  const box = $('lastOrderBox');
+  if (box) {
+    box.innerHTML = last
+      ? `<div class="last-order"><div class="last-order__head"><b>Ваш прошлый заказ</b><span>${money(last.total)}</span></div><div class="last-order__list">${last.summary}</div><button type="button" class="last-order__btn" id="repeatOrderBtn">Повторить в 1 клик</button></div>`
+      : '';
+    if (last && $('repeatOrderBtn')) {
+      $('repeatOrderBtn').onclick = () => {
+        Object.keys(cart).forEach(k => delete cart[k]);
+        Object.entries(last.items).forEach(([id, q]) => { if (byId(id)) cart[id] = q; });
+        persons = last.persons || 1;
+        save('sl_cart', cart);
+        haptic();
+        refresh();
+        openSheet('cartSheet');
+      };
+    }
+  }
+
   openSheet('profileSheet');
 }
+
 $('profileForm').elements.phone.addEventListener('input', e => {
   e.target.value = formatPhone(e.target.value);
 });
@@ -422,6 +450,11 @@ $('profileForm').addEventListener('submit', e => {
   $('profileMsg').textContent = 'Сохранено';
 });
 
+document.querySelectorAll('input[name="timeMode"]').forEach(r => {
+  r.addEventListener('change', () => {
+    $('deliveryTime').hidden = r.value !== 'Ко времени';
+  });
+});
 
 renderCategories();
 renderSideMenu();
