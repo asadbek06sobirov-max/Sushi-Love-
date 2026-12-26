@@ -58,7 +58,7 @@ function showUndo(id, qty) {
     bar.className = 'undo-bar';
     $('cartSheet').prepend(bar);
   }
-  bar.innerHTML = `<span>Удалили «${p.name}» (${qty} шт)</span><button type="button" id="undoBtn">Вернуть</button>`;
+  bar.innerHTML = '<span>Удалили «' + p.name + '» (' + qty + ' шт)</span><button type="button" id="undoBtn">Вернуть</button>';
   bar.hidden = false;
   $('undoBtn').onclick = () => {
     if (!lastRemoved) return;
@@ -100,19 +100,19 @@ function photo(p) {
 function stepper(id) {
   const q = cart[id] || 0;
   const plusDisabled = q >= MAX_QTY ? ' disabled aria-disabled="true"' : '';
-  return `<div class="stepper"><button type="button" data-act="-1" data-id="${id}" aria-label="Уменьшить">−</button><span>${q}</span><button type="button" data-act="1" data-id="${id}"${plusDisabled} aria-label="Увеличить">+</button></div>`;
+  return '<div class="stepper"><button type="button" data-act="-1" data-id="' + id + '" aria-label="Уменьшить">−</button><span>' + q + '</span><button type="button" data-act="1" data-id="' + id + '"' + plusDisabled + ' aria-label="Увеличить">+</button></div>';
 }
-const control = id => cart[id] ? stepper(id) : `<button type="button" class="add" data-act="1" data-id="${id}" aria-label="Добавить"></button>`;
+const control = id => cart[id] ? stepper(id) : '<button type="button" class="add" data-act="1" data-id="' + id + '" aria-label="Добавить"></button>';
 const weight = p => p.weight ? p.weight + ' г.' : '';
 
 function renderCategories() {
   $('categories').innerHTML = CATEGORIES
-    .map(c => `<button type="button" class="chip ${c === category ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+    .map(c => '<button type="button" class="chip ' + (c === category ? 'active' : '') + '" data-cat="' + c + '">' + c + '</button>').join('');
 }
 
 function renderSideMenu() {
   const icon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5"/></svg>';
-  $('sideGrid').innerHTML = CATEGORIES.map(c => `<button type="button" class="side-menu__cat" data-cat="${c}" data-side="1"><span class="side-menu__icon">${icon}</span>${c}</button>`).join('');
+  $('sideGrid').innerHTML = CATEGORIES.map(c => '<button type="button" class="side-menu__cat" data-cat="' + c + '" data-side="1"><span class="side-menu__icon">' + icon + '</span>' + c + '</button>').join('');
 }
 
 function renderGrid() {
@@ -127,7 +127,7 @@ function renderGrid() {
     const heart = isFav(p.id)
       ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
       : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
-    card.innerHTML = `${p.hit ? '<span class="hit">Хит</span>' : ''}<span class="fav" data-fav-toggle="${p.id}" aria-hidden="true">${heart}</span><div class="product__body"><h2 class="product__title">${p.name}</h2><p class="product__meta">${weight(p)}</p><div class="product__foot"><b class="product__price">${money(p.price)}</b><div data-control="${p.id}">${control(p.id)}</div></div></div>`;
+    card.innerHTML = (p.hit ? '<span class="hit">Хит</span>' : '') + '<span class="fav" data-fav-toggle="' + p.id + '" aria-hidden="true">' + heart + '</span><div class="product__body"><h2 class="product__title">' + p.name + '</h2><p class="product__meta">' + weight(p) + '</p><div class="product__foot"><b class="product__price">' + money(p.price) + '</b><div data-control="' + p.id + '">' + control(p.id) + '</div></div></div>';
     card.prepend(photo(p));
     return card;
   }));
@@ -138,7 +138,7 @@ function renderDetail() {
   const p = byId(detailId);
   const box = document.createElement('div');
   box.className = 'detail';
-  box.innerHTML = `<h2 class="sheet__title">${p.name}</h2><b>${money(p.price)} · ${weight(p) || 'Сет'}</b><p>${p.text}</p><div data-control="${p.id}">${control(p.id)}</div>`;
+  box.innerHTML = '<h2 class="sheet__title">' + p.name + '</h2><b>' + money(p.price) + ' · ' + (weight(p) || 'Сет') + '</b><p>' + p.text + '</p><div data-control="' + p.id + '">' + control(p.id) + '</div>';
   box.prepend(photo(p));
   $('productContent').replaceChildren(box);
 }
@@ -146,7 +146,7 @@ function renderDetail() {
 function renderFav() {
   const list = SETS.filter(p => isFav(p.id));
   $('favItems').innerHTML = list.length
-    ? list.map(p => `<div class="item"><div><b>${p.name}</b><small>${money(p.price)}</small></div><button type="button" class="fav-remove" data-fav-toggle="${p.id}" aria-label="Убрать">✕</button></div>`).join('')
+    ? list.map(p => '<div class="item"><div><b>' + p.name + '</b><small>' + money(p.price) + '</small></div><button type="button" class="fav-remove" data-fav-toggle="' + p.id + '" aria-label="Убрать">✕</button></div>').join('')
     : '<p class="empty">Пока ничего не добавлено</p>';
 }
 
@@ -168,30 +168,28 @@ function renderCart() {
     const cls = ['extra', q ? 'on' : '', isSplit ? 'extra--split' : ''].filter(Boolean).join(' ');
     const badge = isSplit ? '<i class="extra__split" aria-hidden="true">50/50</i>' : '';
     const btn = q
-      ? `<div class="extra__stepper"><button type="button" data-act="-1" data-id="${e.id}" aria-label="Уменьшить">−</button><span>${q}</span><button type="button" data-act="1" data-id="${e.id}" aria-label="Увеличить">+</button></div>`
-      : `<button type="button" class="extra__add" data-act="1" data-id="${e.id}">+${money(e.price)}</button>`;
-    return `<div class="${cls}">${badge}<span class="extra__title">${e.name}</span>${btn}</div>`;
+      ? '<div class="extra__stepper"><button type="button" data-act="-1" data-id="' + e.id + '" aria-label="Уменьшить">−</button><span>' + q + '</span><button type="button" data-act="1" data-id="' + e.id + '" aria-label="Увеличить">+</button></div>'
+      : '<button type="button" class="extra__add" data-act="1" data-id="' + e.id + '">+' + money(e.price) + '</button>';
+    return '<div class="' + cls + '">' + badge + '<span class="extra__title">' + e.name + '</span>' + btn + '</div>';
   }).join('');
-  $('deliveryText').textContent = s >= FREE_FROM ? 'Доставка бесплатно 🎉' : `До бесплатной доставки ${money(FREE_FROM - s)}`;
+  $('deliveryText').textContent = s >= FREE_FROM ? 'Доставка бесплатно 🎉' : 'До бесплатной доставки ' + money(FREE_FROM - s);
   $('deliveryProgress').style.width = Math.min(100, s / FREE_FROM * 100) + '%';
-  $('persons').textContent = persons;
-  $('summary').innerHTML = `<span>Итого${fee() ? ' с доставкой ' + money(FEE) : ''}</span><span>${money(s + fee())}</span>`;
-  $('submitBtn').disabled = !s;
-
-
+$('persons').textContent = persons;
+$('summary').innerHTML = 'Итого' + (fee() ? ' с доставкой ' + money(FEE) : '') + '' + money(s + fee()) + '';
+$('submitBtn').disabled = !s;
 const upBox = $('upsellBox');
 if (upBox) {
 const need = FREE_FROM - s;
 const hasUpsell = !!cart['upsell-roll'];
 if (s > 0 && need > 0 && need <= 450 && !hasUpsell) {
-upBox.innerHTML = <div class="upsell"><div class="upsell__info"><span class="upsell__tag">Выгодно</span><b class="upsell__title">Ролл «Калифорния гриль»</b><span class="upsell__sub">Добавьте за 249 ₽ — доставка станет ближе!</span></div><button type="button" class="upsell__btn" data-act="1" data-id="upsell-roll">+ 249 ₽</button></div>;
+upBox.innerHTML = 'ВыгодноРолл «Калифорния гриль»Добавьте за 249 ₽ — доставка станет ближе!+ 249 ₽';
 } else {
 upBox.innerHTML = '';
 }
 }
 }
 function setNavBadge(navName, val) {
-const btn = document.querySelector(.bottom-nav button[data-nav="${navName}"]);
+const btn = document.querySelector('.bottom-nav button[data-nav="' + navName + '"]');
 if (!btn) return;
 let b = btn.querySelector('.nav-badge');
 if (!val) { if (b) b.remove(); return; }
@@ -321,7 +319,7 @@ save('sl_last_order', {
 items: { ...cart },
 persons,
 total: order.total,
-summary: order.items.map(i => ${i.name} ×${i.qty}).join(', ')
+summary: order.items.map(i => i.name + ' ×' + i.qty).join(', ')
 });
 const data = JSON.stringify(order);
 if (new TextEncoder().encode(data).length > 4096) return error('Слишком длинный заказ, сократите комментарий');
@@ -397,7 +395,7 @@ const last = load('sl_last_order', null);
 const box = $('lastOrderBox');
 if (box) {
 box.innerHTML = last
-? <div class="last-order"><div class="last-order__head"><b>Ваш прошлый заказ</b><span>${money(last.total)}</span></div><div class="last-order__list">${last.summary}</div><button type="button" class="last-order__btn" id="repeatOrderBtn">Повторить в 1 клик</button></div>
+? 'Ваш прошлый заказ' + money(last.total) + '' + last.summary + 'Повторить в 1 клик'
 : '';
 if (last && $('repeatOrderBtn')) {
 $('repeatOrderBtn').onclick = () => {
